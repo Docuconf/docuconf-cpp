@@ -13,7 +13,7 @@ if(NOT TARGET httplib::httplib)
   include(FetchContent)
   FetchContent_Declare(cpp_httplib
     GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-    GIT_TAG 5814e121dfb5049f72a5c3956c3c8961b40da78b # v0.18.7
+    GIT_TAG ed77289bd395e72632b1b6870521cce2a590ad41 # v0.73.0
     SOURCE_SUBDIR header-only-no-cmake)
   FetchContent_MakeAvailable(cpp_httplib)
   find_package(Threads REQUIRED)
