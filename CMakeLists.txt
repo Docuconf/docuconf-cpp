@@ -66,7 +66,7 @@ if(NOT TARGET CLI11::CLI11)
     set(CLI11_PRECOMPILED OFF CACHE BOOL "" FORCE)
     docuconf_fetch(cli11 "CLI11"
       GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
-      GIT_TAG v2.4.2
+      GIT_TAG v2.7.2
       GIT_SHALLOW TRUE)
   endif()
 endif()
@@ -78,7 +78,7 @@ if(NOT TARGET nlohmann_json::nlohmann_json)
     set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
     docuconf_fetch(nlohmann_json "nlohmann_json"
       GIT_REPOSITORY https://github.com/nlohmann/json.git
-      GIT_TAG v3.11.3
+      GIT_TAG v3.12.0
       GIT_SHALLOW TRUE)
   endif()
 endif()
@@ -122,7 +122,7 @@ if(NOT TARGET nlohmann_json_schema_validator::validator AND NOT TARGET nlohmann_
   endif()
   docuconf_fetch(json_schema_validator "nlohmann_json_schema_validator"
     GIT_REPOSITORY https://github.com/pboettch/json-schema-validator.git
-    GIT_TAG c780404a84dd9ba978ba26bc58d17cb43fa7bc80 # 2.4.0
+    GIT_TAG 9abddfa905bb4889cc4ae55f87adcaa71dd3bc23 # 2.4.1
     GIT_SHALLOW FALSE)
   set_target_properties(nlohmann_json_schema_validator PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
@@ -157,7 +157,7 @@ if(DOCUCONF_FILE_INPUTS)
     set(YAML_CPP_INSTALL OFF CACHE BOOL "" FORCE)
     docuconf_fetch(yaml_cpp "yaml-cpp"
       GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
-      GIT_TAG 0.8.0
+      GIT_TAG yaml-cpp-0.9.0
       GIT_SHALLOW TRUE)
     set_target_properties(yaml-cpp PROPERTIES POSITION_INDEPENDENT_CODE ON)
   endif()
@@ -167,7 +167,7 @@ if(DOCUCONF_FILE_INPUTS)
   if(NOT TARGET tomlplusplus::tomlplusplus)
     docuconf_fetch(tomlplusplus "toml++"
       GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
-      GIT_TAG v3.4.0
+      GIT_TAG v3.5.2
       GIT_SHALLOW TRUE)
   endif()
   set(DOCUCONF_FILE_DEPS OpenSSL::SSL OpenSSL::Crypto yaml-cpp::yaml-cpp tomlplusplus::tomlplusplus)
@@ -212,6 +212,7 @@ endif()
 
 if(DOCUCONF_BUILD_EXAMPLES)
   add_subdirectory(examples/orders)
+  add_subdirectory(examples/shop)
 endif()
 
 # The installed package config finds its dependencies with find_package, so

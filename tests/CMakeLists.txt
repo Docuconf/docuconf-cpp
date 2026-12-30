@@ -6,7 +6,7 @@ if(NOT TARGET GTest::gtest_main)
   set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
   FetchContent_Declare(googletest
     GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG v1.14.0
+    GIT_TAG v1.18.0
     GIT_SHALLOW TRUE)
   FetchContent_MakeAvailable(googletest)
 endif()
@@ -14,6 +14,7 @@ include(GoogleTest)
 
 if(DOCUCONF_FILE_INPUTS)
   add_executable(docuconf_tests
+    conditional_test.cpp
     conformance_test.cpp
     devx_test.cpp
     doc_test.cpp
@@ -29,6 +30,7 @@ if(DOCUCONF_FILE_INPUTS)
 else()
   # The environment-only build: everything that does not need file inputs.
   add_executable(docuconf_tests
+    conditional_test.cpp
     conformance_test.cpp
     devx_test.cpp
     doc_test.cpp
